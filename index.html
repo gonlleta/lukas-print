@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23ff5a1f'/><text x='16' y='23' font-size='17' font-weight='700' text-anchor='middle' font-family='Arial'>LK</text></svg>">
+<title>Lukkasprint | Impresión 3D en Campana</title>
+<meta name="description" content="Servicio de impresión 3D y venta de filamentos en Campana. Castilla 370. Lunes a sábado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080a;--card:#101216;--line:#1e222a;--tx:#eef0f3;--mut:#8b929e;--ac:#ff5a1f;--ac2:#ffb020}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:Inter,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;backdrop-filter:blur(14px);background:rgba(7,8,10,.6);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;font-size:1.3rem;letter-spacing:-.02em}
+.logo b{background:var(--ac);color:#000;padding:2px 8px;border-radius:6px;margin-right:8px}
+nav ul{display:flex;gap:28px;list-style:none;font-size:.92rem;color:var(--mut)}
+nav ul a:hover{color:var(--tx)}
+.btn{display:inline-block;padding:14px 28px;border-radius:999px;font-weight:500;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#000;transition:.25s;box-shadow:0 0 30px rgba(255,90,31,.35);border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(255,90,31,.55)}
+.btn.ghost{background:none;color:var(--tx);border:1px solid var(--line);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ac)}
+.btn.sm{padding:10px 18px;font-size:.88rem}
+#hero{position:relative;height:100vh;min-height:680px;display:flex;align-items:center;padding:0 5vw;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%}
+.hero-txt{position:relative;z-index:2;max-width:620px;pointer-events:none}
+.hero-txt *{pointer-events:auto}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:.8rem;color:var(--ac2);border:1px solid var(--line);padding:6px 14px;border-radius:999px;background:rgba(16,18,22,.7);margin-bottom:24px}
+.tag i{width:8px;height:8px;border-radius:50%;background:#2ee66b;box-shadow:0 0 10px #2ee66b}
+h1{font-size:clamp(2.8rem,7vw,5.6rem);line-height:.98;letter-spacing:-.04em}
+h1 span{background:linear-gradient(135deg,var(--ac),var(--ac2));-webkit-background-clip:text;color:transparent}
+.hero-txt p{color:var(--mut);margin:24px 0 34px;font-size:1.1rem;line-height:1.6;max-width:480px}
+.hero-txt .row{display:flex;gap:14px;flex-wrap:wrap}
+#prog{position:absolute;bottom:30px;right:5vw;z-index:2;font-family:'Space Grotesk';font-size:.85rem;color:var(--mut);text-align:right}
+#prog div{width:200px;height:4px;background:var(--line);border-radius:4px;margin-top:8px;overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+section{padding:110px 5vw}
+.eyebrow{color:var(--ac);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(2rem,4.5vw,3.4rem);letter-spacing:-.03em;margin-bottom:50px;max-width:700px;line-height:1.05}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px;position:relative;overflow:hidden;transition:.3s,transform .15s;transform-style:preserve-3d}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(255,90,31,.16),transparent 60%);opacity:0;transition:.3s;pointer-events:none}
+.card:hover::before{opacity:1}
+.card:hover{border-color:#3a2a22}
+.card .ic{font-size:2rem;margin-bottom:22px}
+.card h3{margin-bottom:10px;font-size:1.3rem}
+.card p{color:var(--mut);line-height:1.6;font-size:.95rem}
+.steps{counter-reset:s}
+.steps .card::after{counter-increment:s;content:"0" counter(s);position:absolute;right:24px;top:16px;font:700 3rem 'Space Grotesk';color:#2a2f3a}
+/* showcase */
+.show{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.viewer{position:relative;border:1px solid var(--line);border-radius:28px;background:radial-gradient(circle at 50% 40%,#1a1d24,#0a0b0e 70%);min-height:480px;overflow:hidden;cursor:grab}
+.viewer:active{cursor:grabbing}
+#vc{position:absolute;inset:0;width:100%;height:100%}
+.viewer small{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:var(--mut);font-size:.8rem;pointer-events:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:22px}
+.panel h3{font-size:1.6rem}
+.panel p{color:var(--mut);line-height:1.6;font-size:.95rem}
+.lbl{font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{background:none;border:1px solid var(--line);color:var(--tx);padding:10px 16px;border-radius:999px;cursor:pointer;font-family:'Space Grotesk';transition:.2s}
+.tabs button:hover{border-color:var(--ac)}
+.tabs button.on{background:var(--ac);color:#000;border-color:var(--ac)}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw i{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid transparent;outline:1px solid var(--line);transition:.2s;display:block}
+.sw i:hover{transform:scale(1.15)}
+.sw i.on{border-color:var(--bg);outline:2px solid var(--ac2)}
+/* filament */
+.fil{display:flex;flex-direction:column}
+.spool{width:150px;height:150px;border-radius:50%;margin:0 auto 24px;position:relative;box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 0 2px #3a4050;transition:.4s;background:conic-gradient(from 0deg,var(--c),color-mix(in srgb,var(--c) 60%,#000),var(--c),color-mix(in srgb,var(--c) 60%,#000),var(--c))}
+.spool::before{content:"";position:absolute;inset:14px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(0,0,0,.28) 0 2px,transparent 2px 5px);}
+.spool::after{content:"";position:absolute;inset:55px;border-radius:50%;background:var(--card);box-shadow:inset 0 0 0 6px #222630}
+.fil:hover .spool{transform:rotate(90deg) scale(1.05)}
+.fil .meta{font-size:.8rem;color:var(--ac2);margin-bottom:6px}
+.fil .sw{margin:18px 0 22px}
+.fil .sw i{width:24px;height:24px}
+.fil .btn{margin-top:auto;text-align:center}
+.contact{background:linear-gradient(135deg,#1a0d07,#101216);border:1px solid #2c1a10;border-radius:32px;padding:60px 5vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:40px;align-items:center}
+.contact h2{margin:0 0 16px}
+.contact ul{list-style:none;display:grid;gap:16px;color:var(--mut)}
+.contact li b{display:block;color:var(--tx);font-family:'Space Grotesk'}
+footer{text-align:center;padding:40px;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+#hero.mob{align-items:flex-end;padding-bottom:70px;min-height:780px}
+@media(max-width:900px){nav ul{display:none}#prog{display:none}.show{grid-template-columns:1fr}.viewer{min-height:380px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="#" class="logo"><b>LK</b>Lukkasprint</a>
+  <ul><li><a href="#servicios">Servicios</a></li><li><a href="#muestras">Muestras</a></li><li><a href="#filamentos">Filamentos</a></li><li><a href="#contacto">Contacto</a></li></ul>
+  <a class="btn sm" href="https://instagram.com/lukkasprint" target="_blank">Escribinos</a>
+</nav>
+
+<div id="hero">
+  <canvas id="c"></canvas>
+  <div class="hero-txt">
+    <div class="tag"><i></i> Abierto de lunes a sábado · Campana</div>
+    <h1>Tus ideas,<br><span>capa por capa.</span></h1>
+    <p>Impresión 3D a medida y venta de filamentos. Del archivo a la pieza en tus manos.</p>
+    <div class="row"><a class="btn" href="#contacto">Pedí tu presupuesto</a><a class="btn ghost" href="#muestras">Ver muestras</a></div>
+  </div>
+  <div id="prog">Imprimiendo… <span id="pct">0%</span><div><i id="bar"></i></div></div>
+</div>
+
+<section id="servicios">
+  <div class="eyebrow rv">Servicios</div>
+  <h2 class="rv">Todo lo que necesitás para materializar tu proyecto</h2>
+  <div class="grid">
+    <div class="card rv"><div class="ic">🖨️</div><h3>Impresión 3D</h3><p>Piezas únicas o series: prototipos, repuestos, merchandising, figuras y más.</p></div>
+    <div class="card rv"><div class="ic">📐</div><h3>Asesoramiento</h3><p>Te ayudamos a elegir material, acabado y tolerancias según el uso de tu pieza.</p></div>
+    <div class="card rv"><div class="ic">🧵</div><h3>Venta de filamentos</h3><p>Filamentos de calidad en varios materiales y colores para imprimir en casa.</p></div>
+    <div class="card rv"><div class="ic">🎨</div><h3>Personalizados</h3><p>Llaveros, cosplay, decoración, regalos con tu diseño o logo.</p></div>
+  </div>
+</section>
+
+<section id="muestras">
+  <div class="eyebrow rv">Muestras</div>
+  <h2 class="rv">Mirá cómo queda. Girá la pieza y probá colores</h2>
+  <div class="show rv">
+    <div class="viewer" id="viewer"><canvas id="vc"></canvas><small>Arrastrá para girar</small></div>
+    <div class="panel">
+      <div><div class="lbl">Pieza</div><div class="tabs" id="tabs"></div></div>
+      <div><h3 id="mt">—</h3><p id="md"></p></div>
+      <div><div class="lbl">Color del filamento · <span id="cn"></span></div><div class="sw" id="vsw"></div></div>
+      <a class="btn" href="#contacto" style="text-align:center;margin-top:auto">Quiero algo así</a>
+    </div>
+  </div>
+</section>
+
+<section id="filamentos">
+  <div class="eyebrow rv">Tienda</div>
+  <h2 class="rv">Filamentos para cada proyecto</h2>
+  <div class="grid" id="fils"></div>
+</section>
+
+<section id="proceso">
+  <div class="eyebrow rv">Proceso</div>
+  <h2 class="rv">Simple, rápido y sin vueltas</h2>
+  <div class="grid steps">
+    <div class="card rv"><h3>Contanos</h3><p>Mandanos tu idea o archivo STL por mensaje.</p></div>
+    <div class="card rv"><h3>Presupuesto</h3><p>Te pasamos precio y tiempo según material y tamaño.</p></div>
+    <div class="card rv"><h3>Imprimimos</h3><p>Producimos tu pieza con control de calidad.</p></div>
+    <div class="card rv"><h3>Retirás</h3><p>La buscás por el local en Campana.</p></div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="contact rv">
+    <div>
+      <h2>Pasá por el taller o escribinos</h2>
+      <a class="btn" href="https://instagram.com/lukkasprint" target="_blank">Mensaje por Instagram</a>
+    </div>
+    <ul>
+      <li><b>📍 Dirección</b>Castilla 370, Campana</li>
+      <li><b>🕒 Horarios</b>Lunes a sábado</li>
+      <li><b>📷 Instagram</b>@lukkasprint · @lopeezlukas</li>
+    </ul>
+  </div>
+</section>
+
+<footer>© 2026 Lukkasprint · Impresión 3D · lukkasprint.com.ar</footer>
+
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+
+/* ---------- datos editables ---------- */
+const COLORS={Naranja:'#ff5a1f',Negro:'#1b1b1f',Blanco:'#f2f2f2',Rojo:'#d6202a',Azul:'#2457ff',Verde:'#1fb35a',Amarillo:'#ffd21f',Violeta:'#8a3ffc',Gris:'#8b929e'};
+const FILAMENTS=[
+ {n:'PLA',d:'El más versátil y fácil de imprimir. Ideal para decoración, prototipos y figuras.',m:'1.75 mm',c:['Naranja','Negro','Blanco','Rojo','Azul','Verde','Amarillo','Gris']},
+ {n:'PETG',d:'Resistente, duradero y apto para piezas funcionales y de uso diario.',m:'1.75 mm',c:['Negro','Blanco','Azul','Gris','Naranja']},
+ {n:'ABS',d:'Alta resistencia mecánica y térmica para piezas técnicas.',m:'1.75 mm',c:['Negro','Blanco','Gris','Rojo']},
+ {n:'TPU Flexible',d:'Goma flexible para fundas, juntas, topes y piezas elásticas.',m:'1.75 mm',c:['Negro','Blanco','Rojo','Violeta']},
+ {n:'PLA Silk',d:'Acabado brillante tipo seda, perfecto para piezas decorativas.',m:'1.75 mm',c:['Violeta','Azul','Naranja','Verde','Rojo']},
+];
+const MODELS=[
+ {n:'Jarrón espiral',d:'Jarrón de torsión con líneas de capa bien marcadas. Un clásico del modo vaso.'},
+ {n:'Engranaje',d:'Pieza funcional con dientes precisos. Para repuestos y mecanismos.'},
+ {n:'Nudo toroidal',d:'Geometría compleja que solo se logra imprimiendo en 3D.'},
+ {n:'Cristal',d:'Escultura facetada low-poly, ideal como decoración de escritorio.'},
+];
+
+/* ---------- generador de jarrón torsionado con líneas de capa ---------- */
+const K=7,H=4.2;
+const base=t=>0.85+0.62*Math.sin(Math.PI*Math.pow(t,.72))-0.22*t;
+const rad=(th,t)=>base(t)*(1+.13*Math.cos(K*(th+t*1.5)));
+function buildVase(colored){
+ const L=220,S=210,rings=[];
+ for(let i=0;i<L;i++){const t0=i/L,t1=(i+.58)/L;rings.push([t0,.972]);rings.push([t1,1]);}
+ rings.push([1,.972]);
+ const pos=[],col=[],idx=[],c=new THREE.Color(),c2=new THREE.Color();
+ rings.forEach(([t,k])=>{
+  c.setHSL(.03+t*.09,1,.5+t*.08);
+  for(let j=0;j<=S;j++){const th=j/S*Math.PI*2,r=rad(th,t)*k;
+   pos.push(Math.cos(th)*r,t*H+.02,Math.sin(th)*r);col.push(c.r,c.g,c.b);}
+ });
+ for(let i=0;i<rings.length-1;i++)for(let j=0;j<S;j++){
+  const a=i*(S+1)+j,b=a+1,d=a+S+1,e=d+1;idx.push(a,d,b,b,d,e);}
+ const g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ if(colored)g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ g.setIndex(idx);g.computeVertexNormals();return g;
+}
+
+/* ---------- HERO ---------- */
+const cv=document.getElementById('c'),hero=document.getElementById('hero');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.localClippingEnabled=true;
+r.toneMapping=THREE.ACESFilmicToneMapping;
+const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,100);
+s.add(new THREE.HemisphereLight(0xaab4ff,0x221108,.9));
+const l1=new THREE.PointLight(0xff7a3a,180,40);l1.position.set(5,6,6);s.add(l1);
+const l2=new THREE.PointLight(0x4a7dff,110,40);l2.position.set(-6,3,4);s.add(l2);
+const l3=new THREE.PointLight(0xffffff,70,40);l3.position.set(0,8,-6);s.add(l3);
+const group=new THREE.Group();s.add(group);
+const bed=new THREE.Mesh(new THREE.CylinderGeometry(3.4,3.5,.18,64),new THREE.MeshStandardMaterial({color:0x14161b,metalness:.8,roughness:.35}));
+bed.position.y=-.1;group.add(bed);
+const grid=new THREE.PolarGridHelper(3.4,12,6,64,0x333844,0x333844);grid.position.y=.001;group.add(grid);
+const rim=new THREE.Mesh(new THREE.TorusGeometry(3.45,.03,8,96),new THREE.MeshBasicMaterial({color:0xff5a1f}));
+rim.rotation.x=Math.PI/2;rim.position.y=-.01;group.add(rim);
+const plane=new THREE.Plane(new THREE.Vector3(0,-1,0),0);
+const vm=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.15,roughness:.4,side:THREE.DoubleSide,clippingPlanes:[plane]});
+const vase=new THREE.Mesh(buildVase(true),vm);group.add(vase);
+const noz=new THREE.Group();
+const cone=new THREE.Mesh(new THREE.ConeGeometry(.1,.3,16),new THREE.MeshStandardMaterial({color:0xd8b04a,metalness:1,roughness:.25}));
+cone.rotation.x=Math.PI;cone.position.y=.15;
+const blk=new THREE.Mesh(new THREE.BoxGeometry(.45,.5,.45),new THREE.MeshStandardMaterial({color:0x2a2f3a,metalness:.6,roughness:.4}));blk.position.y=.55;
+const glow=new THREE.PointLight(0xffa040,8,3);
+noz.add(cone,blk,glow);s.add(noz);
+function layout(){const w=hero.clientWidth,h=hero.clientHeight,d=w>800;
+ group.position.x=d?4.3:0;cam.position.set(0,d?4:3,d?15:21);cam.lookAt(d?4.3:0,d?2.1:-1.3,0);hero.classList.toggle('mob',!d);
+ cam.aspect=w/h;cam.updateProjectionMatrix();r.setSize(w,h,false);}
+addEventListener('resize',layout);layout();
+let mx=0;addEventListener('mousemove',e=>mx=e.clientX/innerWidth-.5);
+const pct=document.getElementById('pct'),bar=document.getElementById('bar'),clock=new THREE.Clock();
+function heroFrame(){
+ const t=clock.getElapsedTime(),cyc=14,u=(t%cyc)/10,p=Math.min(u,1);
+ const ty=p*H+.02;plane.constant=ty+.02;
+ const gy=t*.3+mx*.8;group.rotation.y=gy;
+ const ang=t*9,th=ang+gy,R=rad(th,p)+.02;
+ noz.position.set(group.position.x+Math.cos(ang)*R,ty,Math.sin(ang)*R);
+ noz.visible=p<1||u<1.15;
+ pct.textContent=Math.round(p*100)+'%';bar.style.width=p*100+'%';
+ r.render(s,cam);
+}
+
+/* ---------- MUESTRAS ---------- */
+const vv=document.getElementById('viewer'),vcv=document.getElementById('vc');
+const vr=new THREE.WebGLRenderer({canvas:vcv,antialias:true,alpha:true});vr.setPixelRatio(Math.min(devicePixelRatio,2));
+const vs=new THREE.Scene(),vcam=new THREE.PerspectiveCamera(40,1,.1,100);vcam.position.set(0,.4,7.6);vcam.lookAt(0,0,0);
+vs.add(new THREE.HemisphereLight(0xaab4ff,0x221108,1));
+const a=new THREE.PointLight(0xffffff,160,40);a.position.set(4,5,6);vs.add(a);
+const b=new THREE.PointLight(0xff7a3a,80,40);b.position.set(-5,-2,4);vs.add(b);
+const vmat=new THREE.MeshStandardMaterial({color:COLORS.Naranja,metalness:.1,roughness:.45,side:THREE.DoubleSide});
+const pivot=new THREE.Group();vs.add(pivot);
+function gearGeo(){
+ const sh=new THREE.Shape(),n=16,ro=1.6,ri=1.3;
+ for(let i=0;i<n*4;i++){const q=i%4,ang=(Math.floor(i/4)+(q>=2?.5:0)+(q==1||q==2?.0:0))/n*Math.PI*2;
+  const a2=(i/(n*4))*Math.PI*2,rr=(q==1||q==2)?ro:ri;
+  const x=Math.cos(a2)*rr,y=Math.sin(a2)*rr;i?sh.lineTo(x,y):sh.moveTo(x,y);}
+ const hole=new THREE.Path();hole.absarc(0,0,.5,0,Math.PI*2,true);sh.holes.push(hole);
+ for(let i=0;i<6;i++){const p=new THREE.Path();p.absarc(Math.cos(i*1.047)*.9,Math.sin(i*1.047)*.9,.16,0,Math.PI*2,true);sh.holes.push(p);}
+ const g=new THREE.ExtrudeGeometry(sh,{depth:.5,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:3,curveSegments:24});
+ g.center();return g;
+}
+const geos=[()=>{const g=buildVase(false);g.translate(0,-H/2,0);g.scale(.62,.62,.62);return g},gearGeo,
+ ()=>new THREE.TorusKnotGeometry(1.15,.38,260,40,2,3),
+ ()=>new THREE.IcosahedronGeometry(1.7,1)];
+let cur=0,mesh=null,auto=true,ry=0,rx=.25;
+function setModel(i){cur=i;if(mesh){pivot.remove(mesh);mesh.geometry.dispose();}
+ vmat.flatShading=i==3;vmat.needsUpdate=true;
+ mesh=new THREE.Mesh(geos[i](),vmat);pivot.add(mesh);
+ document.getElementById('mt').textContent=MODELS[i].n;document.getElementById('md').textContent=MODELS[i].d;
+ [...tabs.children].forEach((x,j)=>x.classList.toggle('on',j==i));}
+const tabs=document.getElementById('tabs');
+MODELS.forEach((m,i)=>{const bt=document.createElement('button');bt.textContent=m.n;bt.onclick=()=>setModel(i);tabs.appendChild(bt);});
+const vsw=document.getElementById('vsw');
+Object.entries(COLORS).forEach(([n,c],i)=>{const e=document.createElement('i');e.style.background=c;e.title=n;
+ e.onclick=()=>{vmat.color.set(c);[...vsw.children].forEach(x=>x.classList.remove('on'));e.classList.add('on');document.getElementById('cn').textContent=n;};
+ vsw.appendChild(e);if(!i)e.click();});
+setModel(0);
+let drag=false,lx=0,ly=0;
+vv.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;vv.setPointerCapture(e.pointerId)});
+vv.addEventListener('pointerup',()=>{drag=false});
+vv.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*.01;rx=Math.max(-1,Math.min(1,rx+(e.clientY-ly)*.01));lx=e.clientX;ly=e.clientY});
+function vresize(){const w=vv.clientWidth,h=vv.clientHeight;vr.setSize(w,h,false);vcam.aspect=w/h;vcam.updateProjectionMatrix();}
+addEventListener('resize',vresize);vresize();
+let vvisible=false;new IntersectionObserver(e=>vvisible=e[0].isIntersecting).observe(vv);
+let hvisible=true;new IntersectionObserver(e=>hvisible=e[0].isIntersecting).observe(hero);
+function viewFrame(){if(auto)ry+=.008;pivot.rotation.set(rx,ry,0);vr.render(vs,vcam);}
+
+/* ---------- FILAMENTOS ---------- */
+const fg=document.getElementById('fils');
+FILAMENTS.forEach(f=>{
+ const el=document.createElement('div');el.className='card fil rv';
+ el.innerHTML=`<div class="spool"></div><div class="meta">${f.m} · Consultar precio</div><h3>${f.n}</h3><p>${f.d}</p><div class="sw"></div><a class="btn sm" target="_blank" href="https://instagram.com/lukkasprint">Consultar por Instagram</a>`;
+ const sp=el.querySelector('.spool'),sw=el.querySelector('.sw');
+ f.c.forEach((n,i)=>{const e=document.createElement('i');e.style.background=COLORS[n];e.title=n;
+  e.onclick=()=>{sp.style.setProperty('--c',COLORS[n]);[...sw.children].forEach(x=>x.classList.remove('on'));e.classList.add('on')};
+  sw.appendChild(e);if(!i)e.click();});
+ fg.appendChild(el);
+});
+
+/* ---------- loop + efectos ---------- */
+(function loop(){if(hvisible)heroFrame();if(vvisible)viewFrame();requestAnimationFrame(loop)})();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.1});
+document.querySelectorAll('.rv').forEach((e,i)=>{e.style.transitionDelay=(i%4)*.08+'s';io.observe(e)});
+document.querySelectorAll('.card').forEach(c=>{
+ c.addEventListener('mousemove',e=>{const bb=c.getBoundingClientRect(),x=e.clientX-bb.left,y=e.clientY-bb.top;
+  c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');
+  c.style.transform=`perspective(700px) rotateX(${(y/bb.height-.5)*-6}deg) rotateY(${(x/bb.width-.5)*6}deg)`});
+ c.addEventListener('mouseleave',()=>c.style.transform='');});
+</script>
+</body>
+</html>
