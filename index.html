@@ -205,7 +205,12 @@ function buildVase(colored){
  const g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  if(colored)g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
- g.setIndex(idx);g.computeVertexNormals();return g;
+ g.setIndex(idx);g.computeVertexNormals();
+ const nm=g.attributes.normal;
+ for(let i=0;i<rings.length;i++){const a=i*(S+1),b=a+S;
+  const x=nm.getX(a)+nm.getX(b),y=nm.getY(a)+nm.getY(b),z=nm.getZ(a)+nm.getZ(b),l=Math.hypot(x,y,z)||1;
+  nm.setXYZ(a,x/l,y/l,z/l);nm.setXYZ(b,x/l,y/l,z/l);}
+ return g;
 }
 
 /* ---------- HERO ---------- */
